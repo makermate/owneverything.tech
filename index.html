@@ -131,32 +131,10 @@ body.scrolled #top::before { opacity: .94; }
 .dl-cmds { padding: 24px; font: 300 clamp(13px, 1.2vw, 15px)/1.7 var(--mono); color: var(--fg); }
 .dl-cmds .cmd { display: block; padding-left: 2ch; text-indent: -2ch; white-space: pre-wrap; overflow-wrap: break-word; font: inherit; }
 .dl-cmds .cmd::before { content: '$ '; color: var(--fg-2); -webkit-user-select: none; user-select: none; }
-.dl-note { margin: 24px 0 0; color: var(--fg-2); font-size: clamp(13px, 1.1vw, 15px); }
 @media (max-width: 759px) {
   .dl-bar { padding: 4px 6px 4px 16px; }
   .dl-cmds { padding: 16px; font-size: 12.5px; }          /* (the long line breaks at its spaces and after makermate/, index.html's <wbr>, under its own text) */
 }
-
-/* ---------------------------------------------------------------- the Mac app (15 Dec, the owner: "a download button for the Mac in the website"):
-   one solid button (the old site's .btn-solid: white, the signal on hover), two small lines under it, and the way for other systems. Under the hero's
-   title (only its own lines take the pointer: the hero lets clicks through) and again first in the download section, over the terminal card */
-.mac { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.hero .mac { margin-top: clamp(20px, 4vh, 40px); }
-.hero .mac > * { pointer-events: auto; }
-.mac-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px; padding: 0 30px; font: 800 14px/1 var(--disp); letter-spacing: 0.1em; text-transform: uppercase; color: var(--bg); background: var(--fg); border: 1px solid var(--fg); border-radius: var(--r); text-decoration: none; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
-.mac-btn:hover { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
-.mac-btn svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.mac p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--fg-2); text-wrap: balance; }
-.mac b { color: var(--fg); }
-.mac .mac-req { margin-top: 14px; }
-.mac .mac-src { margin-top: 8px; }
-.mac-src a { color: var(--fg-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s; }
-.mac-src a:hover { color: var(--fg); }
-.dl .mac + .dl-term { margin-top: clamp(32px, 5.5vh, 56px); }
-/* (phones: the engines' part of the first line on a line of its own, never broken after its "the"; a very short screen, a phone on its side,
-   keeps only the button under the title: its lines are in the download section) */
-@media (max-width: 759px) { .mac-btn { min-height: 48px; padding: 0 24px; font-size: 13px; } .mac p { font-size: 12px; } .mac-eng { display: block; } .mac-dot { display: none; } }
-@media (max-height: 520px) { .hero .mac p { display: none; } }
 
 /* ---------------------------------------------------------------- footer: the manifesto, footer-sized */
 .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px 48px; flex-wrap: wrap; padding: 40px var(--g) 36px; border-top: 1px solid var(--line); background: var(--bg); }
@@ -193,16 +171,7 @@ body.scrolled #top::before { opacity: .94; }
       <span class="ln l2"><span class="ln-i"><del class="nothing"><span class="sr">crossed out: </span>nothing<i class="st s1" aria-hidden="true"></i></del></span><ins class="every"><span class="sr">corrected to: </span>everything</ins></span>
       <span class="ln l3"><span class="ln-i">and you’ll</span></span>
       <span class="ln l4"><span class="ln-i">be happy.</span></span>
-    </h1>
-        <!-- (15 Dec, the owner: "a download button for the Mac in the website") the Mac app where a visitor decides to try it: here under the
-             title, and again first in the download section. Its link is build.json's mac_download -->
-        <div class="mac">
-          <a class="mac-btn" href="https://github.com/makermate/own_everything#quick-start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7L8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
-          <p class="mac-req"><b>Apple silicon</b> · <b>macOS 13 or newer</b><span class="mac-eng"><span class="mac-dot"> · </span>the first launch sets up its engines (about 2 GB)</span></p>
-          <p class="mac-key">The agent runs on <b>your own Anthropic API key</b>.</p>
-          <p class="mac-src"><a href="https://github.com/makermate/own_everything" target="_blank" rel="noopener">Other systems: run it from source</a></p>
-        </div>
-      </div>
+    </h1></div>
       <div class="bw" id="bw" aria-hidden="true">
         <div class="bw-bar"><i></i><i></i><i></i><span>127.0.0.1:8765 · Universal Commuter</span></div>
         <iframe id="bw-frame" title="The builder, working on its example project, the Universal Commuter (a recording, it does not take clicks)" tabindex="-1" scrolling="no"></iframe>
@@ -224,19 +193,11 @@ body.scrolled #top::before { opacity: .94; }
   <section id="download" class="dl" aria-labelledby="dlTitle">
     <div class="dl-in">
       <h2 class="disp dl-t" id="dlTitle">Download</h2>
-      <!-- (15 Dec) the Mac app first, as in the hero; the terminal card under it is the other systems' way, from the source -->
-      <div class="mac">
-        <a class="mac-btn" id="dlMac" href="https://github.com/makermate/own_everything#quick-start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7L8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
-        <p class="mac-req"><b>Apple silicon</b> · <b>macOS 13 or newer</b><span class="mac-eng"><span class="mac-dot"> · </span>the first launch sets up its engines (about 2 GB)</span></p>
-        <p class="mac-key">The agent runs on <b>your own Anthropic API key</b>.</p>
-        <p class="mac-src"><a href="https://github.com/makermate/own_everything" target="_blank" rel="noopener">Other systems: run it from source</a></p>
-      </div>
       <!-- (round 6) a terminal card: its strip (the label, the Copy control), then the commands, one block each; the "$ " prompt is CSS, never copied -->
       <div class="dl-term" role="group" aria-labelledby="dlTermL">
         <div class="dl-bar"><span class="dl-lab" id="dlTermL">Terminal</span><button type="button" class="dl-copy" id="dlCopy" aria-label="Copy the three commands"><svg class="ic-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg><svg class="ic-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="dl-copy-l">Copy</span></button></div>
         <div class="dl-cmds" id="dlCmd"><code class="cmd">git clone https://github.com/makermate/<wbr>own_everything.git own-everything</code><code class="cmd">cd own-everything</code><code class="cmd">python3 v10/work/serve.py</code></div>
       </div>
-      <p class="dl-note">Python 3.9 or newer. It runs on your computer, and your projects stay on it.</p>
     </div>
   </section>
 </main>
@@ -4285,7 +4246,7 @@ html, body { background: var(--bg); }
     e.preventDefault();
     window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY : 0, behavior: RM ? 'auto' : 'smooth' });
     // (15 Dec) the jump lands on the section's first action: the Mac app's button (until then the terminal's Copy)
-    if (el && id === 'download') { var t = $('#dlMac') || $('#dlCopy'); if (t) setTimeout(function () { try { t.focus({ preventScroll: true }); } catch (er) { /* old */ } }, RM ? 0 : 700); }
+    if (el && id === 'download') { var t = $('#dlCopy'); if (t) setTimeout(function () { try { t.focus({ preventScroll: true }); } catch (er) { /* old */ } }, RM ? 0 : 700); }
   });
   // (round 6) the terminal card's Copy: exactly the three commands, one a line (the "$ " prompts are CSS, never copied); a check and "Copied" for 1.6 s.
   // Where the clipboard is refused, the commands are selected instead, for the visitor's own Cmd-C
